@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポーカーハンド判定ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ゲーム情報（テーブル外） -->
+    <div class="game-info">
+        <div class="hand-description">
+            <span id="handDescription">カードを配ってください</span>
+        </div>
+    </div>
+    
+    <!-- ゲームコントロール（テーブル外） -->
+    <div class="game-controls">
+        <button id="dealBtn" class="btn btn-primary">カードを配る</button>
+        <button id="nextHandBtn" class="btn btn-success" style="display: none;">次のハンド</button>
+    </div>
+    
+    <!-- ポーカーテーブル -->
+    <div class="poker-table">
+        <div class="table-felt">
+            <!-- プレイヤーポジション -->
+            <div class="player-position utg" id="utg">
+                <div class="position-label">UTG</div>
+                <div class="player-info">あなた</div>
+            </div>
+            <div class="player-position hj" id="hj">
+                <div class="position-label">HJ</div>
+                <div class="player-info">プレイヤー2</div>
+            </div>
+            <div class="player-position co" id="co">
+                <div class="position-label">CO</div>
+                <div class="player-info">プレイヤー3</div>
+            </div>
+            <div class="player-position btn" id="btn">
+                <div class="position-label">BTN</div>
+                <div class="player-info">プレイヤー4</div>
+            </div>
+            <div class="player-position sb" id="sb">
+                <div class="position-label">SB</div>
+                <div class="player-info">プレイヤー5</div>
+            </div>
+            <div class="player-position bb" id="bb">
+                <div class="position-label">BB</div>
+                <div class="player-info">プレイヤー6</div>
+            </div>
+            
+            <!-- ポット -->
+            <div class="pot">
+                <div class="pot-label">ポット</div>
+                <div class="pot-amount" id="potAmount">1500</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 下部ゲームエリア（テーブルと分離） -->
+    <div class="bottom-game-area">
+        <!-- ハンド表示 -->
+        <div class="hand-display">
+            <div class="card" id="card1">
+                <div class="card-inner">
+                    <span class="card-rank"></span>
+                    <span class="card-suit"></span>
+                </div>
+            </div>
+            <div class="card" id="card2">
+                <div class="card-inner">
+                    <span class="card-rank"></span>
+                    <span class="card-suit"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- アクションボタン -->
+        <div class="action-buttons">
+            <button id="foldBtn" class="action-btn fold-btn">フォールド</button>
+            <button id="raiseBtn" class="action-btn raise-btn">レイズ (2.5BB)</button>
+        </div>
+    </div>
+    
+    <!-- 結果表示 -->
+    <div class="result-overlay" id="resultOverlay" style="display: none;">
+        <div class="result-content">
+            <div class="result-icon" id="resultIcon"></div>
+            <h3 id="resultTitle">判定結果</h3>
+            <div class="result-details">
+                <div class="result-item">
+                    <span class="label">あなたの選択:</span>
+                    <span id="playerAction"></span>
+                </div>
+                <div class="result-item">
+                    <span class="label">推奨アクション:</span>
+                    <span id="recommendedAction"></span>
+                </div>
+                <div class="result-item">
+                    <span class="label">ハンド強度:</span>
+                    <span id="handStrength"></span>
+                </div>
+                <div class="result-item">
+                    <span class="label">説明:</span>
+                    <p id="actionExplanation"></p>
+                </div>
+            </div>
+            <div class="score-display">
+                <p>スコア: <span id="score">0</span></p>
+                <p>正解率: <span id="accuracy">0%</span></p>
+            </div>
+            <div class="result-actions">
+                <button id="closeResultBtn" class="btn btn-secondary">閉じる</button>
+                <button id="nextHandFromResultBtn" class="btn btn-success">次のハンド</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 開始オーバーレイ -->
+    <div class="start-overlay" id="startOverlay">
+        <div class="start-content">
+            <h2>ポーカーハンド判定ゲーム</h2>
+            <p>ランダムなポジションでハンドが配られます。</p>
+            <p>フォールドかレイズ(2.5BB)を選択してください。</p>
+            <button id="startGameBtn" class="btn btn-primary">ゲーム開始</button>
+        </div>
+    </div>
+    
+    <script src="poker.js"></script>
+</body>
+</html>
